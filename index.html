@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA CONDENADA · Gastrobar Cali</title>
+<meta name="description" content="LA CONDENADA Gastrobar - Hamburguesas, picadas, parrilladas y micheladas en La Selva, Cali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a09;--bg-2:#161110;--cream:#f4ead5;--cream-soft:#e8dcc4;--red:#c2261d;--red-hot:#e63946;--gold:#c9a961;--gold-soft:#b08a3e;--char:#1f1816;--line:rgba(244,234,213,0.12);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;line-height:1.5;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 20% 10%,rgba(194,38,29,0.08) 0%,transparent 40%),radial-gradient(circle at 80% 90%,rgba(201,169,97,0.06) 0%,transparent 40%);}
+.placeholder{background:linear-gradient(135deg,#2a1f1c 0%,#1a1311 50%,#2a1f1c 100%);background-size:400% 400%;animation:shimmer 8s ease infinite;border:1px dashed var(--gold-soft);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;color:var(--gold);position:relative;overflow:hidden;}
+.placeholder::before{content:'📷';font-size:2.5rem;margin-bottom:12px;opacity:0.7;}
+.placeholder .ph-label{font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:6px;}
+.placeholder .ph-desc{font-size:0.75rem;color:var(--cream-soft);opacity:0.6;max-width:220px;}
+@keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(13,10,9,0.7);border-bottom:1px solid var(--line);}
+.logo{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--cream);}
+.logo span{color:var(--red-hot);font-style:italic;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;font-size:0.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.nav-links a{color:var(--cream-soft);text-decoration:none;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--red);color:var(--cream);padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase;transition:all 0.3s;}
+.nav-cta:hover{background:var(--red-hot);transform:translateY(-2px);}
+.hero{min-height:100vh;padding:140px 5vw 80px;display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--gold);border-radius:999px;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:500;}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--red-hot);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(230,57,70,0.7);}50%{opacity:0.7;box-shadow:0 0 0 10px rgba(230,57,70,0);}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,8vw,6.5rem);line-height:0.95;letter-spacing:-0.02em;margin-bottom:1.8rem;color:var(--cream);}
+.hero h1 em{font-style:italic;color:var(--red-hot);display:block;}
+.hero p.lead{font-size:1.15rem;color:var(--cream-soft);max-width:480px;margin-bottom:2.5rem;line-height:1.6;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--red);color:var(--cream);padding:18px 32px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.95rem;letter-spacing:0.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;transition:all 0.3s;border:2px solid var(--red);}
+.btn-primary:hover{background:var(--red-hot);transform:translateY(-3px);box-shadow:0 10px 30px rgba(230,57,70,0.4);}
+.btn-secondary{color:var(--cream);padding:18px 32px;border-radius:999px;text-decoration:none;font-weight:600;font-size:0.95rem;letter-spacing:0.05em;text-transform:uppercase;border:2px solid var(--line);transition:all 0.3s;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+.hero-visual{position:relative;height:520px;}
+.hero-visual .placeholder{position:absolute;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+.hero-card-1{width:70%;height:70%;top:0;right:0;transform:rotate(2deg);animation:float1 6s ease-in-out infinite;}
+.hero-card-2{width:55%;height:55%;bottom:0;left:0;transform:rotate(-3deg);animation:float2 7s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:rotate(2deg) translateY(0);}50%{transform:rotate(2deg) translateY(-15px);}}
+@keyframes float2{0%,100%{transform:rotate(-3deg) translateY(0);}50%{transform:rotate(-3deg) translateY(-10px);}}
+.ticker{background:var(--red);color:var(--cream);padding:18px 0;overflow:hidden;position:relative;z-index:2;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
+.ticker-track{display:flex;gap:3rem;animation:scroll 30s linear infinite;white-space:nowrap;}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.1em;display:flex;align-items:center;gap:3rem;}
+.ticker-item::after{content:'✦';color:var(--gold);font-size:1rem;}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.menu{padding:120px 5vw;position:relative;z-index:2;}
+.section-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:5rem;align-items:end;}
+.section-tag{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.3em;color:var(--red-hot);margin-bottom:1rem;}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:-0.02em;color:var(--cream);}
+.section-title em{color:var(--gold);font-style:italic;}
+.section-desc{font-size:1.05rem;color:var(--cream-soft);max-width:420px;align-self:end;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.menu-item{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:all 0.4s;display:flex;flex-direction:column;}
+.menu-item:hover{border-color:var(--gold-soft);transform:translateY(-6px);}
+.menu-item .placeholder{height:220px;border:none;border-bottom:1px dashed var(--gold-soft);}
+.menu-item-content{padding:28px;}
+.menu-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.menu-item h3{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:0.6rem;color:var(--cream);}
+.menu-item p{color:var(--cream-soft);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.6;}
+.menu-item .price-pill{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.15em;color:var(--gold);border:1px solid var(--gold-soft);padding:6px 14px;border-radius:999px;}
+.promo{padding:120px 5vw;position:relative;z-index:2;background:linear-gradient(180deg,transparent 0%,rgba(194,38,29,0.08) 50%,transparent 100%);}
+.promo-card{max-width:1100px;margin:0 auto;background:var(--bg-2);border:1px solid var(--gold-soft);border-radius:24px;padding:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center;position:relative;overflow:hidden;}
+.promo-card::before{content:'10%';position:absolute;top:-40px;right:-40px;font-family:'DM Serif Display',serif;font-size:18rem;color:rgba(194,38,29,0.06);line-height:1;font-style:italic;pointer-events:none;}
+.promo-content{position:relative;z-index:2;}
+.promo-tag{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.3em;color:var(--red-hot);margin-bottom:1rem;}
+.promo-card h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.5rem);line-height:1;letter-spacing:-0.02em;color:var(--cream);margin-bottom:1.2rem;}
+.promo-card h2 em{color:var(--gold);font-style:italic;}
+.promo-card p{color:var(--cream-soft);font-size:1.05rem;margin-bottom:2rem;line-height:1.6;}
+.promo-perks{list-style:none;}
+.promo-perks li{padding:12px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;font-size:0.95rem;color:var(--cream-soft);}
+.promo-perks li:last-child{border-bottom:1px solid var(--line);}
+.promo-perks li::before{content:'◆';color:var(--red-hot);font-size:0.7rem;}
+.promo-form{background:var(--char);padding:36px 32px;border-radius:16px;position:relative;z-index:2;}
+.promo-form h3{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:0.5rem;color:var(--cream);}
+.promo-form .form-sub{font-size:0.85rem;color:var(--cream-soft);margin-bottom:1.8rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600;}
+.form-group input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--cream);font-family:'Manrope',sans-serif;font-size:0.95rem;}
+.form-group input:focus{outline:none;border-color:var(--gold);}
+.form-group input::placeholder{color:rgba(244,234,213,0.4);}
+.form-submit{width:100%;background:var(--red);color:var(--cream);padding:16px;border:none;border-radius:8px;font-weight:700;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;margin-top:0.8rem;}
+.form-submit:hover{background:var(--red-hot);}
+.form-success{display:none;text-align:center;padding:20px 0;}
+.form-success.show{display:block;}
+.form-success .check{width:60px;height:60px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.8rem;color:var(--char);}
+.form-success h4{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--cream);margin-bottom:0.6rem;}
+.form-success .code-display{display:inline-block;background:var(--bg);border:2px dashed var(--gold);padding:14px 24px;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.15em;color:var(--gold);margin:1.2rem 0;}
+.form-success p{color:var(--cream-soft);font-size:0.9rem;margin-bottom:1.5rem;}
+.gallery{padding:120px 5vw;position:relative;z-index:2;}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1200px;margin:0 auto;}
+.gallery-item{aspect-ratio:1;border-radius:8px;overflow:hidden;}
+.gallery-item .placeholder{height:100%;border-radius:8px;}
+.gallery-cta{text-align:center;margin-top:3rem;}
+.gallery-cta a{color:var(--gold);text-decoration:none;font-size:0.9rem;letter-spacing:0.15em;text-transform:uppercase;border-bottom:1px solid var(--gold-soft);padding-bottom:4px;}
+.info{padding:120px 5vw;position:relative;z-index:2;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:0 auto;}
+.info-block{padding:36px 32px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);}
+.info-block .info-tag{font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.3em;color:var(--red-hot);margin-bottom:0.8rem;}
+.info-block h3{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:1rem;}
+.info-block p,.info-block a{color:var(--cream-soft);font-size:0.95rem;text-decoration:none;display:block;margin-bottom:4px;}
+.info-block a:hover{color:var(--gold);}
+footer{padding:80px 5vw 40px;border-top:1px solid var(--line);position:relative;z-index:2;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.footer-brand h3{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--cream);margin-bottom:1rem;}
+.footer-brand h3 em{color:var(--red-hot);font-style:italic;}
+.footer-brand p{color:var(--cream-soft);font-size:0.95rem;max-width:320px;}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:1.2rem;}
+.footer-col a{display:block;color:var(--cream-soft);text-decoration:none;font-size:0.9rem;margin-bottom:10px;}
+.footer-bottom{border-top:1px solid var(--line);padding-top:30px;display:flex;justify-content:space-between;font-size:0.8rem;color:rgba(244,234,213,0.4);}
+.wa-float{position:fixed;bottom:28px;right:28px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,0.4);z-index:99;text-decoration:none;}
+.wa-float svg{width:32px;height:32px;fill:white;}
+@media (max-width:900px){.nav-links{display:none;}.hero{grid-template-columns:1fr;padding-top:110px;}.hero-visual{height:380px;margin-top:2rem;}.section-header{grid-template-columns:1fr;gap:1.5rem;}.promo-card{grid-template-columns:1fr;padding:36px 28px;gap:2.5rem;}.promo-card::before{font-size:10rem;}.footer-top{grid-template-columns:1fr;gap:2rem;}.footer-bottom{flex-direction:column;gap:1rem;text-align:center;}.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">LA <span>Condenada</span></div>
+<ul class="nav-links"><li><a href="#menu">Menú</a></li><li><a href="#promo">Promo</a></li><li><a href="#gallery">Galería</a></li><li><a href="#info">Visítanos</a></li></ul>
+<a href="https://wa.me/573028684994" class="nav-cta" target="_blank">Pedir ya</a>
+</nav>
+<section class="hero">
+<div>
+<div class="hero-badge"><span class="dot"></span>Cali · La Selva · Domicilios abiertos</div>
+<h1>El sabor que <em>te condena</em><span style="display:block;font-size:0.7em;margin-top:0.3em;">a volver siempre.</span></h1>
+<p class="lead">Hamburguesas brutales, picadas para compartir, parrilladas que enamoran y micheladas que te van a salvar la noche. En el corazón de La Selva, Cali.</p>
+<div class="hero-ctas">
+<a href="https://wa.me/573028684994" class="btn-primary" target="_blank">Pide por WhatsApp →</a>
+<a href="#promo" class="btn-secondary">Quiero mi 10% OFF</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="placeholder hero-card-1"><div class="ph-label">FOTO PRINCIPAL</div><div class="ph-desc">Hamburguesa estrella o ambiente del local</div></div>
+<div class="placeholder hero-card-2"><div class="ph-label">PRODUCTO ESTRELLA</div><div class="ph-desc">Combo destacado o costiburger</div></div>
+</div>
+</section>
+<div class="ticker"><div class="ticker-track">
+<div class="ticker-item">🍔 HAMBURGUESAS</div><div class="ticker-item">🍹 MICHELADAS</div><div class="ticker-item">🥩 PARRILLADAS</div><div class="ticker-item">🍟 PICADAS</div><div class="ticker-item">🔥 COMIDA RÁPIDA</div>
+<div class="ticker-item">🍔 HAMBURGUESAS</div><div class="ticker-item">🍹 MICHELADAS</div><div class="ticker-item">🥩 PARRILLADAS</div><div class="ticker-item">🍟 PICADAS</div><div class="ticker-item">🔥 COMIDA RÁPIDA</div>
+</div></div>
+<section class="menu" id="menu">
+<div class="section-header">
+<div><div class="section-tag">Lo que servimos</div><h2 class="section-title">Una carta <em>brutal,</em><br>como nuestro nombre.</h2></div>
+<p class="section-desc">Cocinamos sin miedo. Porciones generosas, sabores intensos, ingredientes que reconoces. Nada congelado, nada mediocre.</p>
+</div>
+<div class="menu-grid">
+<div class="menu-item"><div class="placeholder"><div class="ph-label">FOTO HAMBURGUESA</div><div class="ph-desc">Hamburguesa de la casa</div></div><div class="menu-item-content"><span class="menu-icon">🍔</span><h3>Hamburguesas</h3><p>De res, de pollo, costibúrger, vegetales. Pan artesanal, papas crispy y la salsa de la casa.</p><span class="price-pill">Desde $18.000</span></div></div>
+<div class="menu-item"><div class="placeholder"><div class="ph-label">FOTO PARRILLADA</div><div class="ph-desc">Parrillada mixta o churrasco</div></div><div class="menu-item-content"><span class="menu-icon">🥩</span><h3>Parrilladas</h3><p>Mixtas para compartir, churrasco, alitas, chorizo, costillas BBQ. Con yuca, plátano y arepita.</p><span class="price-pill">Desde $35.000</span></div></div>
+<div class="menu-item"><div class="placeholder"><div class="ph-label">FOTO PICADA</div><div class="ph-desc">Picada para compartir</div></div><div class="menu-item-content"><span class="menu-icon">🍟</span><h3>Picadas</h3><p>La picada condenada — para 2, 4 o 6 personas. Carnes mixtas, papa, chorizo, chicharrón.</p><span class="price-pill">Desde $40.000</span></div></div>
+<div class="menu-item"><div class="placeholder"><div class="ph-label">FOTO MICHELADA</div><div class="ph-desc">Michelada con escarcha</div></div><div class="menu-item-content"><span class="menu-icon">🍹</span><h3>Micheladas</h3><p>Frías, picantes, con escarcha. Clásica, mango biche, maracuyá y la "condenada".</p><span class="price-pill">Desde $12.000</span></div></div>
+<div class="menu-item"><div class="placeholder"><div class="ph-label">FOTO COMIDA RÁPIDA</div><div class="ph-desc">Salchipapa, perro o chuzo</div></div><div class="menu-item-content"><span class="menu-icon">🌮</span><h3>Comida rápida</h3><p>Perros, salchipapa, choripapa, chuzos, salchichón en panela.</p><span class="price-pill">Desde $10.000</span></div></div>
+<div class="menu-item"><div class="placeholder"><div class="ph-label">FOTO BEBIDAS</div><div class="ph-desc">Cerveza, coctel o jugo natural</div></div><div class="menu-item-content"><span class="menu-icon">🍻</span><h3>Para tomar</h3><p>Cerveza nacional e importada, cocteles, jugos naturales, gaseosas.</p><span class="price-pill">Desde $4.000</span></div></div>
+</div>
+</section>
+<section class="promo" id="promo">
+<div class="promo-card">
+<div class="promo-content">
+<div class="promo-tag">Solo en la web</div>
+<h2>Llévate tu <em>10% OFF</em><br>antes de venir.</h2>
+<p>Regístrate y te enviamos un código exclusivo por WhatsApp. Aplica en tu próximo pedido, sea por domicilio o presencial.</p>
+<ul class="promo-perks"><li>Código único por persona</li><li>Aplica sobre cualquier producto del menú</li><li>Te llega directo al WhatsApp</li><li>Puedes usarlo cuando quieras</li></ul>
+</div>
+<form class="promo-form" id="promoForm">
+<h3>Reclama tu código</h3>
+<p class="form-sub">Solo necesitamos lo básico.</p>
+<div class="form-group"><label for="nombre">Tu nombre</label><input type="text" id="nombre" placeholder="¿Cómo te llamas?" required></div>
+<div class="form-group"><label for="celular">WhatsApp</label><input type="tel" id="celular" placeholder="300 000 0000" required></div>
+<div class="form-group"><label for="email">Email (opcional)</label><input type="email" id="email" placeholder="tu@email.com"></div>
+<button type="submit" class="form-submit">Quiero mi código →</button>
+<div class="form-success" id="formSuccess">
+<div class="check">✓</div><h4>¡Listo!</h4><p>Tu código exclusivo es:</p>
+<div class="code-display" id="codigoGenerado">CONDENA10</div>
+<p>Te lo enviamos también por WhatsApp. ¡Nos vemos pronto!</p>
+</div>
+</form>
+</div>
+</section>
+<section class="gallery" id="gallery">
+<div class="section-header" style="max-width:1200px;margin:0 auto 4rem;">
+<div><div class="section-tag">@lacondenadagastrobar_cali</div><h2 class="section-title">Síguenos en <em>Instagram</em></h2></div>
+<p class="section-desc">Lo más sabroso lo subimos primero al feed.</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #1</div><div class="ph-desc">Plato estrella</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #2</div><div class="ph-desc">Ambiente / clientes</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #3</div><div class="ph-desc">Promo o combo</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #4</div><div class="ph-desc">Bebida o coctel</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #5</div><div class="ph-desc">Parrillada</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #6</div><div class="ph-desc">Picada / mesa</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #7</div><div class="ph-desc">Hamburguesa</div></div></div>
+<div class="gallery-item"><div class="placeholder"><div class="ph-label">POST IG #8</div><div class="ph-desc">Behind the scenes</div></div></div>
+</div>
+<div class="gallery-cta"><a href="https://www.instagram.com/lacondenadagastrobar_cali/" target="_blank">Ver más en Instagram →</a></div>
+</section>
+<section class="info" id="info">
+<div class="section-header" style="max-width:1200px;margin:0 auto 5rem;">
+<div><div class="section-tag">Encuéntranos</div><h2 class="section-title">Te <em>esperamos</em><br>en La Selva.</h2></div>
+<p class="section-desc">Si vas a venir, ya sabes dónde. Si vas a pedir a domicilio, también.</p>
+</div>
+<div class="info-grid">
+<div class="info-block"><div class="info-tag">Dirección</div><h3>Calle 14a #49-126</h3><p>Barrio La Selva, Cali</p><p>Valle del Cauca</p></div>
+<div class="info-block"><div class="info-tag">Horarios</div><h3>Todos los días</h3><p>Almuerzos · Cena · Bar</p><p>Domicilios disponibles</p></div>
+<div class="info-block"><div class="info-tag">Contacto</div><h3>Pide por WhatsApp</h3><a href="https://wa.me/573028684994" target="_blank">+57 302 868 4994</a><a href="https://www.instagram.com/lacondenadagastrobar_cali/" target="_blank">@lacondenadagastrobar_cali</a></div>
+</div>
+</section>
+<footer>
+<div class="footer-top">
+<div class="footer-brand"><h3>LA <em>Condenada</em></h3><p>Gastrobar · Cali · El sabor que enamora a la familia.</p></div>
+<div class="footer-col"><h4>Navega</h4><a href="#menu">Menú</a><a href="#promo">Código promo</a><a href="#gallery">Galería</a><a href="#info">Visítanos</a></div>
+<div class="footer-col"><h4>Síguenos</h4><a href="https://www.instagram.com/lacondenadagastrobar_cali/" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=100076147503494" target="_blank">Facebook</a><a href="https://www.tiktok.com/@lacondenadagastrobarcali" target="_blank">TikTok</a></div>
+</div>
+<div class="footer-bottom"><span>© 2026 LA CONDENADA Gastrobar.</span><span>Diseñado con cariño en Cali 🌶️</span></div>
+</footer>
+<a href="https://wa.me/573028684994" class="wa-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script>
+document.getElementById('promoForm').addEventListener('submit',function(e){
+e.preventDefault();
+var nombre=document.getElementById('nombre').value.trim();
+var celular=document.getElementById('celular').value.trim();
+var nombreCode=nombre.toUpperCase().replace(/[^A-Z]/g,'').substring(0,4).padEnd(4,'X');
+var celularCode=celular.replace(/\D/g,'').slice(-3)||'000';
+var codigo='COND'+nombreCode+celularCode;
+document.querySelectorAll('.form-group, .form-submit').forEach(function(el){el.style.display='none';});
+document.querySelector('.form-sub').style.display='none';
+document.querySelector('.promo-form h3').style.display='none';
+document.getElementById('codigoGenerado').textContent=codigo;
+document.getElementById('formSuccess').classList.add('show');
+});
+</script>
+</body>
+</html>
